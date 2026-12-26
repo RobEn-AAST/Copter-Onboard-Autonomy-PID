@@ -1,0 +1,47 @@
+CONFIG CHECKLIST - pid_test_real (edit these values for your aircraft)
+
+1- CAMERA
+VIDEO_SOURCE                     webcam device, e.g. /dev/video0
+CAMERA_BACKEND                   "v4l2"
+CAMERA_REQUEST_WIDTH/HEIGHT/FPS  a resolution and FPS the webcam supports
+
+2- CALIBRATION
+CALIBRATION_IMAGE_SIZE           exactly (CAMERA_REQUEST_WIDTH, CAMERA_REQUEST_HEIGHT)
+FX, FY, CX, CY                   calibrated intrinsics at that resolution, with focus and exposure fixed
+DIST_COEFFS                      calibrated distortion coefficients (4, 5, 8, 12 or 14 values)
+
+3- MOUNTING
+CAMERA_IMAGE_TOP_ANGLE_DEG       angle of the image top from the drone's forward direction, clockwise positive
+                                 (R_BODY_FROM_CAMERA follows from this, do not edit it by hand;
+                                  camera must point straight down and be rigidly mounted)
+CAMERA_OFFSET_BODY_M             [forward, right, down] in metres from the Pixhawk
+
+4- ALTITUDE
+USE_RANGEFINDER_AGL              False (no rangefinder)
+ALLOW_RELATIVE_ALT_FALLBACK      True
+RANGEFINDER_STALE_S              0.5 (keep this line)
+                                 (arm on level ground at the flag field's elevation)
+
+5- MODEL
+YOLO_WEIGHTS                     path to the model file
+YOLO_FLAG_CLASS_IDS              None if one class, otherwise e.g. {0}
+MIN_FLAG_CROP_SIZE               about 8, so small flags are not dropped
+YOLO_IMAGE_SIZE                  640 or higher, whatever the Nano can run fast enough
+
+6- CONNECTION
+MAVLINK_DEVICE                   the Pixhawk serial port
+MAVLINK_BAUD                     matches the Pixhawk port (ignored over USB)
+DROP_SERVO_CH                    actual servo output channel (also set SERVO<ch>_FUNCTION = 0 on the Pixhawk)
+PWM_CLOSED, PWM_OPEN             your tested servo values
+
+7- TIMING
+CAMERA_LATENCY_S                 measured delay between the real event and the script reading the frame (LED test)
+MAX_DETECTION_AGE_S              keep 0.5; inference time + latency must fit under it
+
+8- TUNING
+VISITED_RADIUS_M                 less than half the spacing between neighbouring flags
+GCS_DECISION_TIMEOUT_S           90 or more
+
+9- SAFETY SWITCHES
+ENABLE_FLIGHT_CONTROL            False until tested (enable first)
+ENABLE_PAYLOAD_RELEASE           False until tested (enable last)
